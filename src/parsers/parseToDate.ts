@@ -27,10 +27,9 @@ const parseToDate = (
   if (!DATE_TIME_PATTERN.test(value))
     throw new Error(`Value "${value}" does not match format.`);
   const pieces = mapToPieces(value);
-  const instance = parsePiecesToDate(pieces);
-  if (!comparePiecesToDate(pieces, instance))
+  if (!comparePiecesToDate(pieces))
     throw new Error(`Value "${value}" is an invalid date.`);
-  return instance;
+  return parsePiecesToDate(pieces);
 };
 
 export default parseToDate;
