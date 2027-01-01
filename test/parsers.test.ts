@@ -64,6 +64,20 @@ test('parseToDate: Can parse time without seconds', (context) => {
   context.is(date.getMinutes(), 1);
 });
 
+test('parseToDate: Parses the day when daylight saving time starts', (context) => {
+  const timeZone = process.env.TZ;
+  process.env.TZ = 'America/Sao_Paulo';
+
+  const date = parseToDate('04/11/2018');
+
+  context.is(date.getDate(), 4);
+  context.is(date.getMonth(), 10);
+  context.is(date.getFullYear(), 2018);
+
+  if (timeZone === undefined) delete process.env.TZ;
+  else process.env.TZ = timeZone;
+});
+
 test('parseToNumber: Parses a brazilian formatted number to number', (context) => {
   context.is(parseToNumber('10'), 10);
   context.is(parseToNumber('-1.299'), -1299);

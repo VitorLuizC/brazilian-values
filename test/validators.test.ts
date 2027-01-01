@@ -83,6 +83,18 @@ test('isDate', (context) => {
   context.false(isDate('03/08/201712:30:00'));
 });
 
+test('isDate: Accepts the day when daylight saving time starts', (context) => {
+  const timeZone = process.env.TZ;
+  process.env.TZ = 'America/Sao_Paulo';
+
+  context.true(isDate('04/11/2018'));
+  context.true(isDate('15/10/2017'));
+  context.false(isDate('31/11/2018'));
+
+  if (timeZone === undefined) delete process.env.TZ;
+  else process.env.TZ = timeZone;
+});
+
 test('isDDD', (context) => {
   context.true(isDDD('81'));
   context.false(isDDD('10'));
